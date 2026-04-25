@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masculinidad S.L. — Luis Gómez Pajaro</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --rojo: #cc2200;
+    --negro: #0e0e0e;
+    --gris: #1a1a1a;
+    --gris-medio: #2e2e2e;
+    --blanco: #f0ede8;
+    --blanco-puro: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    width: 100%;
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid var(--gris-medio);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .titulo-principal {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .titulo-principal span {
+    color: var(--rojo);
+  }
+
+  .subtitulo {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: #888;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .autor {
+    font-size: 0.65rem;
+    color: #555;
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  /* VISOR PRINCIPAL */
+  .visor {
+    width: 100%;
+    max-width: 900px;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    flex: 1;
+  }
+
+  /* PÁGINA ACTUAL */
+  .pagina-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .pagina-numero {
+    position: absolute;
+    top: -1.4rem;
+    left: 0;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--rojo);
+    text-transform: uppercase;
+  }
+
+  .pagina-titulo-label {
+    position: absolute;
+    top: -1.4rem;
+    right: 0;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  .pagina-imagen {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--gris-medio);
+    box-shadow: 0 0 60px rgba(204, 34, 0, 0.08), 0 20px 60px rgba(0,0,0,0.6);
+    transition: opacity 0.3s ease;
+  }
+
+  /* CONTROLES */
+  .controles {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .btn {
+    background: none;
+    border: 1px solid var(--gris-medio);
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: var(--rojo);
+    color: var(--rojo);
+  }
+
+  .btn:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+
+  .indicador {
+    font-size: 0.65rem;
+    color: #555;
+    letter-spacing: 0.1em;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .indicador span {
+    color: var(--blanco);
+  }
+
+  /* MINIATURAS */
+  .miniaturas-wrapper {
+    width: 100%;
+    max-width: 700px;
+    margin-top: 0.5rem;
+  }
+
+  .miniaturas-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+
+  .miniaturas {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .miniatura {
+    width: 60px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    opacity: 0.4;
+    flex-shrink: 0;
+  }
+
+  .miniatura img {
+    width: 100%;
+    display: block;
+  }
+
+  .miniatura:hover {
+    opacity: 0.8;
+    border-color: var(--gris-medio);
+  }
+
+  .miniatura.activa {
+    opacity: 1;
+    border-color: var(--rojo);
+  }
+
+  .miniatura-num {
+    font-size: 0.5rem;
+    color: #555;
+    text-align: center;
+    margin-top: 0.3rem;
+    letter-spacing: 0.1em;
+  }
+
+  .miniatura.activa .miniatura-num {
+    color: var(--rojo);
+  }
+
+  /* FOOTER */
+  footer {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--gris-medio);
+    text-align: center;
+    font-size: 0.55rem;
+    color: #444;
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+  }
+
+  /* TECLADO HINT */
+  .teclado-hint {
+    font-size: 0.55rem;
+    color: #3a3a3a;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-top: 0.3rem;
+  }
+
+  /* ANIMACIÓN */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pagina-imagen.animando {
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  /* LÍNEA ROJA DECORATIVA */
+  .linea-roja {
+    width: 40px;
+    height: 2px;
+    background: var(--rojo);
+    margin: 0.5rem auto;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="titulo-principal">Masculinidad <span>S.L.</span></div>
+  <div class="linea-roja"></div>
+  <div class="subtitulo">El negocio detrás del discurso</div>
+  <div class="autor">Luis Gómez Pajaro</div>
+</header>
+
+<div class="visor">
+
+  <div class="pagina-wrapper">
+    <div class="pagina-numero" id="paginaNumero">Portada</div>
+    <div class="pagina-titulo-label" id="paginaTitulo"></div>
+    <img class="pagina-imagen" id="paginaImg" src="1.png" alt="Portada" />
+  </div>
+
+  <div class="controles">
+    <button class="btn" id="btnAnterior" onclick="cambiarPagina(-1)" disabled>← Anterior</button>
+    <div class="indicador"><span id="indicadorActual">1</span> / <span id="indicadorTotal">8</span></div>
+    <button class="btn" id="btnSiguiente" onclick="cambiarPagina(1)">Siguiente →</button>
+  </div>
+
+  <div class="teclado-hint">← → para navegar con el teclado</div>
+
+  <div class="miniaturas-wrapper">
+    <div class="miniaturas-label">Páginas</div>
+    <div class="miniaturas" id="miniaturas"></div>
+  </div>
+
+</div>
+
+<footer>
+  Novela gráfica periodística · Guion desarrollado con Claude (Anthropic) · Imágenes generadas con NotebookLM<br>
+  © Luis Gómez Pajaro · 2026
+</footer>
+
+<script>
+  const paginas = [
+    { archivo: '1.png', etiqueta: 'Portada', titulo: '' },
+    { archivo: '2.png', etiqueta: 'Pág. 1', titulo: 'El fenómeno' },
+    { archivo: '3.png', etiqueta: 'Pág. 2', titulo: 'El negocio de Marbella' },
+    { archivo: '4.png', etiqueta: 'Pág. 3', titulo: 'La monogamia unilateral' },
+    { archivo: '5.png', etiqueta: 'Pág. 4', titulo: 'La humillación como espectáculo' },
+    { archivo: '6.png', etiqueta: 'Pág. 5', titulo: 'La ideología del odio' },
+    { archivo: '7.png', etiqueta: 'Pág. 6', titulo: 'La conclusión' },
+    { archivo: '8.png', etiqueta: 'Diligencias', titulo: '' },
+  ];
+
+  let paginaActual = 0;
+  const total = paginas.length;
+
+  const img = document.getElementById('paginaImg');
+  const btnAnt = document.getElementById('btnAnterior');
+  const btnSig = document.getElementById('btnSiguiente');
+  const indActual = document.getElementById('indicadorActual');
+  const indTotal = document.getElementById('indicadorTotal');
+  const paginaNumero = document.getElementById('paginaNumero');
+  const paginaTitulo = document.getElementById('paginaTitulo');
+  const contenedorMiniaturas = document.getElementById('miniaturas');
+
+  indTotal.textContent = total;
+
+  // Generar miniaturas
+  paginas.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'miniatura' + (i === 0 ? ' activa' : '');
+    div.onclick = () => irA(i);
+    div.innerHTML = `<img src="${p.archivo}" alt="${p.etiqueta}" loading="lazy"><div class="miniatura-num">${p.etiqueta}</div>`;
+    contenedorMiniaturas.appendChild(div);
+  });
+
+  function irA(n) {
+    paginaActual = n;
+    actualizar();
+  }
+
+  function cambiarPagina(dir) {
+    const nueva = paginaActual + dir;
+    if (nueva < 0 || nueva >= total) return;
+    paginaActual = nueva;
+    actualizar();
+  }
+
+  function actualizar() {
+    const p = paginas[paginaActual];
+
+    img.classList.remove('animando');
+    void img.offsetWidth;
+    img.classList.add('animando');
+
+    img.src = p.archivo;
+    img.alt = p.etiqueta;
+
+    paginaNumero.textContent = p.etiqueta;
+    paginaTitulo.textContent = p.titulo;
+
+    indActual.textContent = paginaActual + 1;
+
+    btnAnt.disabled = paginaActual === 0;
+    btnSig.disabled = paginaActual === total - 1;
+
+    document.querySelectorAll('.miniatura').forEach((m, i) => {
+      m.classList.toggle('activa', i === paginaActual);
+    });
+
+    // Scroll suave a la miniatura activa
+    const minActiva = contenedorMiniaturas.children[paginaActual];
+    if (minActiva) minActiva.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  // Navegación con teclado
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') cambiarPagina(1);
+    if (e.key === 'ArrowLeft') cambiarPagina(-1);
+  });
+</script>
+
+</body>
+</html>
